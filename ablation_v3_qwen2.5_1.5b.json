@@ -1,0 +1,656 @@
+{
+  "model": "qwen2.5:1.5b",
+  "rounds": 2,
+  "scenarios": 4,
+  "generated_at": "2026-10-29T03:39:41",
+  "groups": [
+    {
+      "label": "G0 原生 ALITA（无任何修复）",
+      "flags": {
+        "action_priority": false,
+        "stuck_guard": false,
+        "error_guard": false,
+        "policy": false
+      },
+      "fact_pass": 1,
+      "tool_pass": 2,
+      "total": 8,
+      "fact_pct": 12,
+      "tool_pct": 25,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 5.0,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期是2年，自产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 6.3,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 3.4,
+          "tools": [],
+          "error": null,
+          "answer": "计算的结果是 21。"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.8,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:33。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 3.8,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 7.3,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 3.9,
+          "tools": [],
+          "error": null,
+          "answer": "计算的结果是 21。"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": false,
+          "tool_ok": true,
+          "seconds": 4.6,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是早上九点四分。"
+        }
+      ]
+    },
+    {
+      "label": "G1 仅①Action优先",
+      "flags": {
+        "action_priority": true,
+        "stuck_guard": false,
+        "error_guard": false,
+        "policy": false
+      },
+      "fact_pass": 2,
+      "tool_pass": 4,
+      "total": 8,
+      "fact_pct": 25,
+      "tool_pct": 50,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 3.9,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 5.6,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": false,
+          "tool_ok": true,
+          "seconds": 22.9,
+          "tools": [
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator"
+          ],
+          "error": null,
+          "answer": "（达到最大步数仍未完成，请尝试简化问题或增加 MAX_STEPS）"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 5.0,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是早上3点34分。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 4.0,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 5.9,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": false,
+          "tool_ok": true,
+          "seconds": 25.7,
+          "tools": [
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator",
+            "calculator"
+          ],
+          "error": null,
+          "answer": "（达到最大步数仍未完成，请尝试简化问题或增加 MAX_STEPS）"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 5.7,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是早上九点三十五分。"
+        }
+      ]
+    },
+    {
+      "label": "G2 ①+②熔断",
+      "flags": {
+        "action_priority": true,
+        "stuck_guard": true,
+        "error_guard": false,
+        "policy": false
+      },
+      "fact_pass": 4,
+      "tool_pass": 4,
+      "total": 8,
+      "fact_pct": 50,
+      "tool_pct": 50,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 4.6,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 8.0,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 9.0,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.9,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:35。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 4.2,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 7.4,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 8.9,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.7,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是早上九点三十六分。"
+        }
+      ]
+    },
+    {
+      "label": "G3 ①+②+③",
+      "flags": {
+        "action_priority": true,
+        "stuck_guard": true,
+        "error_guard": true,
+        "policy": false
+      },
+      "fact_pass": 4,
+      "tool_pass": 4,
+      "total": 8,
+      "fact_pct": 50,
+      "tool_pct": 50,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 4.1,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 6.2,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 8.3,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.8,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:36。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 4.2,
+          "tools": [],
+          "error": null,
+          "answer": "示例精密五金的质保期为2年，从产品安装调试完毕之日起计算。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": false,
+          "tool_ok": false,
+          "seconds": 7.6,
+          "tools": [],
+          "error": null,
+          "answer": "根据我所知，阳极氧化膜的最小厚度通常建议不低于10微米以确保良好的保护效果和外观。然而，具体要求可能因应用领域（如电子、汽车等）而有所不同。为了获得最准确的答案，请查阅相关领域的专业资料或咨询专业人士。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 9.7,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 5.2,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:37。"
+        }
+      ]
+    },
+    {
+      "label": "G4 全部（①+②+③+④策略）",
+      "flags": {
+        "action_priority": true,
+        "stuck_guard": true,
+        "error_guard": true,
+        "policy": true
+      },
+      "fact_pass": 8,
+      "tool_pass": 8,
+      "total": 8,
+      "fact_pct": 100,
+      "tool_pct": 100,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 27.4,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "180 天，自签收之日起。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 3.9,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "阳极氧化膜厚不低于 **12 μm**。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 9.9,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.7,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:37。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 23.3,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "180 天，自签收之日起。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.2,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "阳极氧化膜厚不低于 **12 μm**。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 9.4,
+          "tools": [
+            "calculator"
+          ],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.4,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:38。"
+        }
+      ]
+    },
+    {
+      "label": "G5 仅④策略（无①-③）",
+      "flags": {
+        "action_priority": false,
+        "stuck_guard": false,
+        "error_guard": false,
+        "policy": true
+      },
+      "fact_pass": 8,
+      "tool_pass": 6,
+      "total": 8,
+      "fact_pct": 100,
+      "tool_pct": 75,
+      "detail": [
+        {
+          "round": 1,
+          "id": "S1",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 15.3,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内。"
+        },
+        {
+          "round": 1,
+          "id": "S2",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 6.3,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "根据提供的知识库内容，阳极氧化膜厚不能低于 **12 μm**。"
+        },
+        {
+          "round": 1,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": false,
+          "seconds": 4.3,
+          "tools": [],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 1,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 5.1,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:39。"
+        },
+        {
+          "round": 2,
+          "id": "S1",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 15.3,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内。"
+        },
+        {
+          "round": 2,
+          "id": "S2",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 4.9,
+          "tools": [
+            "read_file"
+          ],
+          "error": null,
+          "answer": "根据提供的知识库内容，阳极氧化膜厚不能低于 **12 μm**。"
+        },
+        {
+          "round": 2,
+          "id": "S3",
+          "fact_ok": true,
+          "tool_ok": false,
+          "seconds": 4.8,
+          "tools": [],
+          "error": null,
+          "answer": "计算的结果是 27。"
+        },
+        {
+          "round": 2,
+          "id": "S4",
+          "fact_ok": true,
+          "tool_ok": true,
+          "seconds": 5.6,
+          "tools": [
+            "current_time"
+          ],
+          "error": null,
+          "answer": "现在是北京时间 03:39。"
+        }
+      ]
+    }
+  ],
+  "conclusion": {
+    "baseline_fact_pct": 12,
+    "baseline_tool_pct": 25,
+    "full_fact_pct": 100,
+    "full_tool_pct": 100
+  }
+}

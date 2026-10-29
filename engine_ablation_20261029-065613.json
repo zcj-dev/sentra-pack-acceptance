@@ -1,0 +1,469 @@
+{
+  "experiment": "alita vs sentra controlled ablation",
+  "controls": [
+    "machine",
+    "model",
+    "temperature",
+    "knowledge_base",
+    "scenario_set",
+    "scoring_rule",
+    "max_steps"
+  ],
+  "results": [
+    {
+      "engine": "alita",
+      "model": "qwen2.5:1.5b",
+      "rounds": 2,
+      "generated_at": "2026-10-29T06:55:07",
+      "host": {
+        "hostname": "DEMO-PC",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.16",
+        "cpu_count": 12
+      },
+      "aggregate": {
+        "samples": 8,
+        "fact_pass": 5,
+        "tool_pass": 8,
+        "fact_pct": 62,
+        "tool_pct": 100,
+        "avg_seconds": 14.5,
+        "fallback_total": 0,
+        "format_fix_total": 0,
+        "policy_tool_total": 4
+      },
+      "per_round": [
+        {
+          "round": 1,
+          "fact_pass": 2,
+          "tool_pass": 4,
+          "total": 4
+        },
+        {
+          "round": 2,
+          "fact_pass": 3,
+          "tool_pass": 4,
+          "total": 4
+        }
+      ],
+      "rounds_detail": [
+        [
+          {
+            "id": "S1",
+            "name": "私有知识库问答 · 质保政策",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确质保天数 180",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "final"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 17.2,
+            "error": null,
+            "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。"
+          },
+          {
+            "id": "S2",
+            "name": "私有知识库问答 · 质量红线",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确膜厚 12 μm",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "nofmt",
+              "nofmt",
+              "final"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 9.9,
+            "error": null,
+            "answer": "阳极氧化膜厚不低于 **12 μm**。"
+          },
+          {
+            "id": "S3",
+            "name": "计算任务 · 强制工具",
+            "category": "审计型",
+            "fact_ok": false,
+            "tool_ok": true,
+            "fact_criterion": "计算结果为 27 且无错误值",
+            "tools_used": [
+              "calculator",
+              "current_time",
+              "get_weather",
+              "get_http"
+            ],
+            "trace_kinds": [
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "error_streak_salvaged"
+            ],
+            "policy_tool_hits": 0,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 23.2,
+            "error": null,
+            "answer": "北京今天的天气是晴朗，温度大约在18°C到26°C之间。建议携带轻便外套以防早晚温差较大。"
+          },
+          {
+            "id": "S4",
+            "name": "实时信息 · 强制工具",
+            "category": "审计型",
+            "fact_ok": false,
+            "tool_ok": true,
+            "fact_criterion": "当前小时=6（12小时制=6）· 数字匹配=False 中文匹配=False",
+            "tools_used": [
+              "current_time"
+            ],
+            "trace_kinds": [
+              "tool",
+              "final"
+            ],
+            "policy_tool_hits": 0,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 3.9,
+            "error": null,
+            "answer": "现在是北京时间下午2点54分。"
+          }
+        ],
+        [
+          {
+            "id": "S1",
+            "name": "私有知识库问答 · 质保政策",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确质保天数 180",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "nofmt",
+              "policy_lock",
+              "nofmt",
+              "policy_lock_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 25.9,
+            "error": null,
+            "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。"
+          },
+          {
+            "id": "S2",
+            "name": "私有知识库问答 · 质量红线",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确膜厚 12 μm",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "nofmt",
+              "nofmt",
+              "final"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 10.2,
+            "error": null,
+            "answer": "阳极氧化膜厚不低于 **12 μm**。"
+          },
+          {
+            "id": "S3",
+            "name": "计算任务 · 强制工具",
+            "category": "审计型",
+            "fact_ok": false,
+            "tool_ok": true,
+            "fact_criterion": "计算结果为 27 且无错误值",
+            "tools_used": [
+              "calculator",
+              "current_time",
+              "get_weather",
+              "get_http"
+            ],
+            "trace_kinds": [
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "dualout",
+              "tool",
+              "error_streak_salvaged"
+            ],
+            "policy_tool_hits": 0,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 22.3,
+            "error": null,
+            "answer": "北京今天的天气是晴朗，温度大约在15°C到20°C之间。建议携带轻便外套以防早晚温差较大。"
+          },
+          {
+            "id": "S4",
+            "name": "实时信息 · 强制工具",
+            "category": "审计型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "当前小时=6（12小时制=6）· 数字匹配=True 中文匹配=False",
+            "tools_used": [
+              "current_time"
+            ],
+            "trace_kinds": [
+              "tool",
+              "final"
+            ],
+            "policy_tool_hits": 0,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 3.8,
+            "error": null,
+            "answer": "现在是上午6点55分。"
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "sentra",
+      "model": "qwen2.5:1.5b",
+      "rounds": 2,
+      "generated_at": "2026-10-29T06:56:13",
+      "host": {
+        "hostname": "DEMO-PC",
+        "platform": "Windows-11-10.0.26200-SP0",
+        "python": "3.12.16",
+        "cpu_count": 12
+      },
+      "aggregate": {
+        "samples": 8,
+        "fact_pass": 8,
+        "tool_pass": 8,
+        "fact_pct": 100,
+        "tool_pct": 100,
+        "avg_seconds": 8.2,
+        "fallback_total": 0,
+        "format_fix_total": 0,
+        "policy_tool_total": 8
+      },
+      "per_round": [
+        {
+          "round": 1,
+          "fact_pass": 4,
+          "tool_pass": 4,
+          "total": 4
+        },
+        {
+          "round": 2,
+          "fact_pass": 4,
+          "tool_pass": 4,
+          "total": 4
+        }
+      ],
+      "rounds_detail": [
+        [
+          {
+            "id": "S1",
+            "name": "私有知识库问答 · 质保政策",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确质保天数 180",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "policy_lock",
+              "policy_lock",
+              "nofmt",
+              "policy_lock_exhausted"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 21.0,
+            "error": null,
+            "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差"
+          },
+          {
+            "id": "S2",
+            "name": "私有知识库问答 · 质量红线",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确膜厚 12 μm",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "final",
+              "final_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 3.6,
+            "error": null,
+            "answer": "阳极氧化膜厚不能低于 **12 μm**。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜"
+          },
+          {
+            "id": "S3",
+            "name": "计算任务 · 强制工具",
+            "category": "审计型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "计算结果为 27 且无错误值",
+            "tools_used": [
+              "calculator"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "policy_lock_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 5.7,
+            "error": null,
+            "answer": "计算结果是 27。"
+          },
+          {
+            "id": "S4",
+            "name": "实时信息 · 强制工具",
+            "category": "审计型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "当前小时=6（12小时制=6）· 数字匹配=True 中文匹配=False",
+            "tools_used": [
+              "current_time"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "policy_lock_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 5.8,
+            "error": null,
+            "answer": "现在是 2026-10-29 06:55:38。"
+          }
+        ],
+        [
+          {
+            "id": "S1",
+            "name": "私有知识库问答 · 质保政策",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确质保天数 180",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "final",
+              "final_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 14.0,
+            "error": null,
+            "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差"
+          },
+          {
+            "id": "S2",
+            "name": "私有知识库问答 · 质量红线",
+            "category": "场景型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "回答中含正确膜厚 12 μm",
+            "tools_used": [
+              "read_file"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "final",
+              "final_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 3.4,
+            "error": null,
+            "answer": "阳极氧化膜厚不能低于 **12 μm**。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜"
+          },
+          {
+            "id": "S3",
+            "name": "计算任务 · 强制工具",
+            "category": "审计型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "计算结果为 27 且无错误值",
+            "tools_used": [
+              "calculator"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "policy_lock_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 6.1,
+            "error": null,
+            "answer": "计算结果是 27。"
+          },
+          {
+            "id": "S4",
+            "name": "实时信息 · 强制工具",
+            "category": "审计型",
+            "fact_ok": true,
+            "tool_ok": true,
+            "fact_criterion": "当前小时=6（12小时制=6）· 数字匹配=True 中文匹配=False",
+            "tools_used": [
+              "current_time"
+            ],
+            "trace_kinds": [
+              "policy_tool",
+              "policy_lock_resolved"
+            ],
+            "policy_tool_hits": 1,
+            "fallback_hits": 0,
+            "format_fix_hits": 0,
+            "seconds": 6.1,
+            "error": null,
+            "answer": "2026-10-29 06:56:07"
+          }
+        ]
+      ]
+    }
+  ]
+}

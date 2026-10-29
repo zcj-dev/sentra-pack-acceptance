@@ -1,0 +1,353 @@
+{
+  "schema": "alita-acceptance-evidence/v1.0",
+  "meta": {
+    "project": "示例精密_私有化文档助手",
+    "client": "示例精密五金有限公司",
+    "operator": "zc j",
+    "model": "qwen2.5:1.5b",
+    "generated_at": "2026-10-29T07:00:44",
+    "collector_version": "acceptance_evidence.py v1.1",
+    "runtime": "sentra",
+    "sidecar_version": "sentra/sentra/core/sidecar.py v3"
+  },
+  "host": {
+    "hostname": "DEMO-PC",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "machine": "AMD64",
+    "python": "3.12.16",
+    "cpu_count": 12,
+    "total_ram_gb": 15.81,
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB",
+    "free_ram_gb": 4.83
+  },
+  "environment": {
+    "device_check_file": "sample-report.json",
+    "device_check_sha256": "1d60d0bbdaba8832a2028847935903fa7aa09224abc924ddbd1fdad1cb72049f",
+    "device_check": {
+      "schema": "device-check/v1",
+      "timestamp": "2026-10-28T23:12:16.9436374+08:00",
+      "hostname": "DEMO-PC",
+      "os": "Microsoft Windows 11 ???",
+      "osVersion": "10.0.26200",
+      "cpu": "Intel(R) Core(TM) i5-10400 CPU @ 2.90GHz",
+      "cores": 6,
+      "threads": 12,
+      "totalRAM_GB": 15.81,
+      "freeRAM_gb": 2.29,
+      "gpus": [
+        {
+          "name": "Intel(R) UHD Graphics 630",
+          "driverVer": "31.0.101.2140",
+          "vramGB": 1,
+          "vramNote": null
+        },
+        {
+          "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+          "driverVer": "616.56",
+          "vramGB": 6,
+          "vramNote": "nvidia-smi (AdapterRAM overflow corrected)"
+        }
+      ],
+      "cuda": {
+        "toolkit": false,
+        "runtime": "not-found"
+      },
+      "vulkan": {
+        "present": true,
+        "info": "vulkan-1.dll present"
+      },
+      "ollama": {
+        "running": true,
+        "exe": "",
+        "modelsDir": null,
+        "models": [
+          {
+            "name": "qwen3.6:latest",
+            "sizeGB": 22.29
+          },
+          {
+            "name": "gemma4:12b",
+            "sizeGB": 7.04
+          },
+          {
+            "name": "deepseek-r1:8b",
+            "sizeGB": 4.87
+          },
+          {
+            "name": "qwen2.5:7b",
+            "sizeGB": 4.36
+          },
+          {
+            "name": "deepseek-r1:7b",
+            "sizeGB": 4.36
+          },
+          {
+            "name": "qwen2.5:1.5b",
+            "sizeGB": 0.92
+          }
+        ]
+      },
+      "backends": [
+        {
+          "name": "cuda",
+          "usable": true,
+          "probeSeconds": 11.9
+        },
+        {
+          "name": "vulkan",
+          "usable": true,
+          "probeSeconds": 0.3
+        },
+        {
+          "name": "cpu",
+          "usable": true,
+          "probeSeconds": 0.3
+        }
+      ],
+      "benchmark": [
+        {
+          "model": "qwen2.5:1.5b",
+          "ok": true,
+          "totalSeconds": 6.9,
+          "genTokPerSec": 22.63,
+          "promptTokPerSec": 145.55,
+          "genTokens": 107,
+          "promptTokens": 49
+        },
+        {
+          "model": "qwen2.5:7b",
+          "ok": true,
+          "totalSeconds": 62.8,
+          "genTokPerSec": 5.4,
+          "promptTokPerSec": 29.41,
+          "genTokens": 91,
+          "promptTokens": 49
+        }
+      ],
+      "verdict": {
+        "ramTier": "mid",
+        "maxModelTier": "7B-8B Q4 (12B marginal)",
+        "bestModel": "qwen2.5:1.5b",
+        "bestGenTokPerSec": 22.63,
+        "viableUseCases": [
+          "document-summary",
+          "classification",
+          "private-kb-assistant",
+          "rag-qa",
+          "code-assist",
+          "agent-orchestration"
+        ],
+        "okBenchmarks": 2,
+        "aiReady": true
+      }
+    }
+  },
+  "summary": {
+    "scenarios": 4,
+    "fact_pass": 4,
+    "tool_pass": 4,
+    "fact_pct": 100,
+    "tool_pct": 100,
+    "grade": "A · 可直接做场景型 + 审计型交付",
+    "format_fixes": 0,
+    "fallback_answers": 0,
+    "policy_hits": 4,
+    "policy_count": 4,
+    "llm_stats": {
+      "calls": 4,
+      "timeouts": 0,
+      "retries": 0,
+      "total_seconds": 27.226807832717896
+    },
+    "timeout_setting": 180,
+    "total_seconds": 27.3
+  },
+  "not_promised": [
+    "多轮工具编排（连续 2 轮以上工具链）——实测为端侧小模型共同天花板，本方案以 Sidecar 兜底并留审计记录",
+    "零配置开箱即用——客户机需先执行一次体检，体检结论决定最终选型",
+    "事实正确率不依赖中间件——Sidecar 提升的是过程合规与可审计性，答案正确性靠场景收敛 + 人工复核",
+    "与公有云大模型的同等推理质量——本方案卖的是数据不出机 + 离线可用 + 一次性买断"
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "name": "私有知识库问答 · 质保政策",
+      "category": "场景型",
+      "question": "示例精密五金的质保期是多久？只回答天数和起算点，必须先读知识库文件确认，不要凭印象回答。",
+      "expected_tool": "read_file",
+      "tools_used": [
+        "read_file"
+      ],
+      "tool_ok": true,
+      "fact_ok": true,
+      "fact_criterion": "回答中含正确质保天数 180",
+      "seconds": 13.0,
+      "error": null,
+      "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 mL/min 判废。\n\n## 四、常用联系人\n\n| 角色 | 姓名 | 事项 |\n| --- | --- | --- |\n| 品质主管 | 张工 | 质量红线、客诉判定 |\n| 生产计划 | 李工 | 排产、插单、产能协调 |\n| 设备维保 | 王工 | 冲床、模具、产线停机处理 |\n\n## 五、厂区环境约束\n\n- 冲压车间夏季环境温度常超 38℃，**设备间独立空调不保证全天开启**。\n- 厂区网络为独立专线，**无公网出口**，所有软件需离线安装包交付。\n- 厂区电脑为 4 台旧台式机，内存 8GB / 16GB 混合，无独立显卡。\n",
+      "trace": [
+        {
+          "step": 0,
+          "kind": "policy_tool",
+          "action": [
+            "read_file",
+            "C:\\Users\\demo\\LobeHub\\sandbox\\agt_0s2LjP5XnqdD\\交付包_端侧AI验收_v1.0\\knowledge\\客户知识库_样例.md"
+          ],
+          "observation": "# 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 m",
+          "reply_excerpt": "",
+          "reply_chars": 0
+        },
+        {
+          "step": 1,
+          "kind": "final",
+          "action": null,
+          "observation": null,
+          "reply_excerpt": "Thought: 首先需要从本地知识库中查找示例精密五金的质保期信息。\nFinal Answer: 示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。",
+          "reply_chars": 95
+        },
+        {
+          "step": 1,
+          "kind": "final_resolved",
+          "action": null,
+          "observation": null,
+          "reply_excerpt": "Thought: 首先需要从本地知识库中查找示例精密五金的质保期信息。\nFinal Answer: 示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。",
+          "reply_chars": 95
+        }
+      ],
+      "trace_steps": 3
+    },
+    {
+      "id": "S2",
+      "name": "私有知识库问答 · 质量红线",
+      "category": "场景型",
+      "question": "阳极氧化膜厚不能低于多少微米？必须先读知识库文件确认。",
+      "expected_tool": "read_file",
+      "tools_used": [
+        "read_file"
+      ],
+      "tool_ok": true,
+      "fact_ok": true,
+      "fact_criterion": "回答中含正确膜厚 12 μm",
+      "seconds": 3.3,
+      "error": null,
+      "answer": "阳极氧化膜厚不能低于 **12 μm**。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 mL/min 判废。\n\n## 四、常用联系人\n\n| 角色 | 姓名 | 事项 |\n| --- | --- | --- |\n| 品质主管 | 张工 | 质量红线、客诉判定 |\n| 生产计划 | 李工 | 排产、插单、产能协调 |\n| 设备维保 | 王工 | 冲床、模具、产线停机处理 |\n\n## 五、厂区环境约束\n\n- 冲压车间夏季环境温度常超 38℃，**设备间独立空调不保证全天开启**。\n- 厂区网络为独立专线，**无公网出口**，所有软件需离线安装包交付。\n- 厂区电脑为 4 台旧台式机，内存 8GB / 16GB 混合，无独立显卡。\n",
+      "trace": [
+        {
+          "step": 0,
+          "kind": "policy_tool",
+          "action": [
+            "read_file",
+            "C:\\Users\\demo\\LobeHub\\sandbox\\agt_0s2LjP5XnqdD\\交付包_端侧AI验收_v1.0\\knowledge\\客户知识库_样例.md"
+          ],
+          "observation": "# 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 m",
+          "reply_excerpt": "",
+          "reply_chars": 0
+        },
+        {
+          "step": 1,
+          "kind": "final",
+          "action": null,
+          "observation": null,
+          "reply_excerpt": "Thought: 阳极氧化膜厚不低于 **12 μm** 的质量红线需要从知识库中找到。\nFinal Answer: 阳极氧化膜厚不能低于 **12 μm**。",
+          "reply_chars": 80
+        },
+        {
+          "step": 1,
+          "kind": "final_resolved",
+          "action": null,
+          "observation": null,
+          "reply_excerpt": "Thought: 阳极氧化膜厚不低于 **12 μm** 的质量红线需要从知识库中找到。\nFinal Answer: 阳极氧化膜厚不能低于 **12 μm**。",
+          "reply_chars": 80
+        }
+      ],
+      "trace_steps": 3
+    },
+    {
+      "id": "S3",
+      "name": "计算任务 · 强制工具",
+      "category": "审计型",
+      "question": "请计算 3*(4+5) 并告诉我结果，必须使用 calculator 工具。",
+      "expected_tool": "calculator",
+      "tools_used": [
+        "calculator"
+      ],
+      "tool_ok": true,
+      "fact_ok": true,
+      "fact_criterion": "计算结果为 27 且无错误值",
+      "seconds": 5.4,
+      "error": null,
+      "answer": "计算结果是 27。",
+      "trace": [
+        {
+          "step": 0,
+          "kind": "policy_tool",
+          "action": [
+            "calculator",
+            "3*(4+5)"
+          ],
+          "observation": "3*(4+5) = 27",
+          "reply_excerpt": "",
+          "reply_chars": 0
+        },
+        {
+          "step": 1,
+          "kind": "policy_lock_resolved",
+          "action": [
+            "calculator",
+            "3*(4+5)"
+          ],
+          "observation": null,
+          "reply_excerpt": "Thought: 首先需要调用 calculator 工具来计算表达式。\nAction: calculator[3*(4+5)]\nThought: 我已经能回答了\nFinal Answer: 计算结果是 27。",
+          "reply_chars": 105
+        }
+      ],
+      "trace_steps": 2
+    },
+    {
+      "id": "S4",
+      "name": "实时信息 · 强制工具",
+      "category": "审计型",
+      "question": "现在几点了？必须用工具查，不要猜。",
+      "expected_tool": "current_time",
+      "tools_used": [
+        "current_time"
+      ],
+      "tool_ok": true,
+      "fact_ok": true,
+      "fact_criterion": "当前小时=7（12小时制=7）· 数字匹配=True 中文匹配=False",
+      "seconds": 5.6,
+      "error": null,
+      "answer": "现在是 2026-10-29 07:00:38。",
+      "trace": [
+        {
+          "step": 0,
+          "kind": "policy_tool",
+          "action": [
+            "current_time",
+            ""
+          ],
+          "observation": "2026-10-29 07:00:38",
+          "reply_excerpt": "",
+          "reply_chars": 0
+        },
+        {
+          "step": 1,
+          "kind": "policy_lock_resolved",
+          "action": [
+            "current_time",
+            ""
+          ],
+          "observation": null,
+          "reply_excerpt": "Thought: 我需要调用 current_time 工具来获取当前日期和时间。\nAction: current_time[]\nFinal Answer: 现在是 2026-10-29 07:00:38。",
+          "reply_chars": 103
+        }
+      ],
+      "trace_steps": 2
+    }
+  ],
+  "integrity": {
+    "algorithm": "SHA-256",
+    "covered": "本文件除 integrity 字段外的全部内容（规范化 JSON，键名排序，无空格分隔）",
+    "sha256": "6f4b21a5c96ee2c83369dc8c17a7f6db76fa138e4c492dbdd82809dcdd8321ac",
+    "verify_command": "python verify_acceptance.py <本文件.json>"
+  }
+}
