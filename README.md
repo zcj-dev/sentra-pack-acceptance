@@ -1,5 +1,8 @@
 # 端侧 AI 私有化交付包 · 验收凭证 v1.2
 
+[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![python](https://img.shields.io/badge/python-3.10%2B-blue)
+
 > **这个包解决一个问题**：客户问「你怎么证明它真的调了工具、真的做对了？」
 > 答不上来，就拿不到验收单；拿不到验收单，就没有第一张带签字的凭证。
 
