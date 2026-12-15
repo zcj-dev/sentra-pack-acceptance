@@ -367,7 +367,7 @@
   "integrity": {
     "algorithm": "SHA-256",
     "covered": "本文件除 integrity 字段外的全部内容（规范化 JSON，键名排序，无空格分隔）",
-    "sha256": "3179ae02ed51a1018cf16fade9e3260e44b7a53b48622adf9bc2199f84ac7329",
+    "sha256": "f3ce9cea9c305aa0e957d1a06eaa13735d99d8972ac0951de469fff9436553a4",
     "verify_command": "python verify_acceptance.py <本文件.json>"
   }
 }
