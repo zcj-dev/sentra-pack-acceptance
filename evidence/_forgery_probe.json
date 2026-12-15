@@ -3,7 +3,7 @@
   "meta": {
     "project": "示例精密_私有化文档助手",
     "client": "示例精密五金有限公司",
-    "operator": "zc j",
+    "operator": "demo",
     "model": "qwen2.5:1.5b",
     "generated_at": "2026-10-29T07:17:59",
     "collector_version": "acceptance_evidence.py v1.2 (四轴: F/T1/T2/T3)",
@@ -367,7 +367,7 @@
   "integrity": {
     "algorithm": "SHA-256",
     "covered": "本文件除 integrity 字段外的全部内容（规范化 JSON，键名排序，无空格分隔）",
-    "sha256": "9955d6fc51c213fca4069e56c3bbaccd6d4ec6042a1582e8b4c60c25b9d3a830",
+    "sha256": "3179ae02ed51a1018cf16fade9e3260e44b7a53b48622adf9bc2199f84ac7329",
     "verify_command": "python verify_acceptance.py <本文件.json>"
   }
 }

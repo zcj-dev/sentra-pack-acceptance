@@ -3,7 +3,7 @@
   "meta": {
     "project": "T9心跳自检",
     "client": "自测",
-    "operator": "zcj-dev",
+    "operator": "demo",
     "model": "qwen2.5:1.5b",
     "generated_at": "2026-10-29T08:14:53",
     "collector_version": "acceptance_evidence.py v1.2 (四轴: F/T1/T2/T3)",
@@ -246,7 +246,7 @@
   "integrity": {
     "algorithm": "SHA-256",
     "covered": "本文件除 integrity 字段外的全部内容（规范化 JSON，键名排序，无空格分隔）",
-    "sha256": "244fd7475f8d51e40cb3437cc831abaea410f14e2b55969aedd92afe8ae8da78",
+    "sha256": "c45da2b4543db7200bf7bed9e1650a369a33b993e644b126f8ee49c524ed4e1a",
     "verify_command": "python verify_acceptance.py <本文件.json>"
   }
 }

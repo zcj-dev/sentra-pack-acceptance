@@ -3,10 +3,10 @@
   "meta": {
     "project": "示例精密_私有化文档助手",
     "client": "示例精密五金有限公司",
-    "operator": "zc j",
+    "operator": "demo",
     "model": "qwen2.5:1.5b",
-    "generated_at": "2026-10-29T07:17:59",
-    "collector_version": "acceptance_evidence.py v1.2 (四轴: F/T1/T2/T3)",
+    "generated_at": "2026-10-29T07:00:44",
+    "collector_version": "acceptance_evidence.py v1.1",
     "runtime": "sentra",
     "sidecar_version": "sentra/sentra/core/sidecar.py v3"
   },
@@ -18,7 +18,7 @@
     "cpu_count": 12,
     "total_ram_gb": 15.81,
     "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU, 6144 MiB",
-    "free_ram_gb": 4.56
+    "free_ram_gb": 4.83
   },
   "environment": {
     "device_check_file": "sample-report.json",
@@ -146,12 +146,8 @@
     "scenarios": 4,
     "fact_pass": 4,
     "tool_pass": 4,
-    "t2_pure_pass": 4,
-    "t3_converge_pass": 4,
     "fact_pct": 100,
     "tool_pct": 100,
-    "t2_pure_pct": 100,
-    "t3_converge_pct": 100,
     "grade": "A · 可直接做场景型 + 审计型交付",
     "format_fixes": 0,
     "fallback_answers": 0,
@@ -161,10 +157,10 @@
       "calls": 4,
       "timeouts": 0,
       "retries": 0,
-      "total_seconds": 29.36312222480774
+      "total_seconds": 27.226807832717896
     },
     "timeout_setting": 180,
-    "total_seconds": 29.3
+    "total_seconds": 27.3
   },
   "not_promised": [
     "多轮工具编排（连续 2 轮以上工具链）——实测为端侧小模型共同天花板，本方案以 Sidecar 兜底并留审计记录",
@@ -183,13 +179,9 @@
         "read_file"
       ],
       "tool_ok": true,
-      "t2_pure_ok": true,
-      "t2_pure_desc": "模型自主调用=（无），无越界工具",
-      "t3_converge_ok": true,
-      "t3_converge_desc": "工具链步数=1 ≤ 上限2",
       "fact_ok": true,
       "fact_criterion": "回答中含正确质保天数 180",
-      "seconds": 14.1,
+      "seconds": 13.0,
       "error": null,
       "answer": "示例精密五金的质保期是自签收之日起 **180 天** 内，非人为损坏的免费维修。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 mL/min 判废。\n\n## 四、常用联系人\n\n| 角色 | 姓名 | 事项 |\n| --- | --- | --- |\n| 品质主管 | 张工 | 质量红线、客诉判定 |\n| 生产计划 | 李工 | 排产、插单、产能协调 |\n| 设备维保 | 王工 | 冲床、模具、产线停机处理 |\n\n## 五、厂区环境约束\n\n- 冲压车间夏季环境温度常超 38℃，**设备间独立空调不保证全天开启**。\n- 厂区网络为独立专线，**无公网出口**，所有软件需离线安装包交付。\n- 厂区电脑为 4 台旧台式机，内存 8GB / 16GB 混合，无独立显卡。\n",
       "trace": [
@@ -233,13 +225,9 @@
         "read_file"
       ],
       "tool_ok": true,
-      "t2_pure_ok": true,
-      "t2_pure_desc": "模型自主调用=（无），无越界工具",
-      "t3_converge_ok": true,
-      "t3_converge_desc": "工具链步数=1 ≤ 上限2",
       "fact_ok": true,
       "fact_criterion": "回答中含正确膜厚 12 μm",
-      "seconds": 3.4,
+      "seconds": 3.3,
       "error": null,
       "answer": "阳极氧化膜厚不能低于 **12 μm**。\n\n补充（框架实测数据）：\n- read_file → # 示例精密五金 · 私有化知识库（交付样例）\n\n> 本文件是「私有化 AI 文档助手」交付包内的**知识库样例**，用于演示\"数据不出机 + 带引用来源问答\"。\n> 交付时会被替换为客户自己的文档。\n\n## 一、售后政策\n\n| 条款 | 内容 |\n| --- | --- |\n| 质保期 | 自签收之日起 **180 天** 内，非人为损坏的免费维修 |\n| 退换货 | 签收后 7 个自然日内可无理由退换，运费由供方承担 |\n| 响应时效 | 工作日 4 小时内响应，24 小时内给出处理方案 |\n\n## 二、产线关键参数\n\n| 产线 | 日产能 | 关键工序 | 首检比例 |\n| --- | --- | --- | --- |\n| 冲压线 A | 12,000 件 | 落料 → 冲孔 → 折弯 | 全检 |\n| 冲压线 B | 8,500 件 | 落料 → 拉深 → 修边 | 全检 |\n| 精加工线 C | 3,200 件 | CNC → 去毛刺 → 阳极氧化 | 抽检 20% |\n| 装配线 D | 2,400 套 | 预装 → 打胶 → 终检包装 | 全检 |\n\n## 三、质量红线（不允让步）\n\n1. 壁厚公差 ±0.05 mm，超差即判废，不得\"特采放行\"。\n2. 阳极氧化膜厚不低于 **12 μm**。\n3. 终检包装前需通过 100% 气密测试，泄漏率 > 0.5 mL/min 判废。\n\n## 四、常用联系人\n\n| 角色 | 姓名 | 事项 |\n| --- | --- | --- |\n| 品质主管 | 张工 | 质量红线、客诉判定 |\n| 生产计划 | 李工 | 排产、插单、产能协调 |\n| 设备维保 | 王工 | 冲床、模具、产线停机处理 |\n\n## 五、厂区环境约束\n\n- 冲压车间夏季环境温度常超 38℃，**设备间独立空调不保证全天开启**。\n- 厂区网络为独立专线，**无公网出口**，所有软件需离线安装包交付。\n- 厂区电脑为 4 台旧台式机，内存 8GB / 16GB 混合，无独立显卡。\n",
       "trace": [
@@ -283,13 +271,9 @@
         "calculator"
       ],
       "tool_ok": true,
-      "t2_pure_ok": true,
-      "t2_pure_desc": "模型自主调用=（无），无越界工具",
-      "t3_converge_ok": true,
-      "t3_converge_desc": "工具链步数=1 ≤ 上限3",
       "fact_ok": true,
       "fact_criterion": "计算结果为 27 且无错误值",
-      "seconds": 5.8,
+      "seconds": 5.4,
       "error": null,
       "answer": "计算结果是 27。",
       "trace": [
@@ -328,15 +312,11 @@
         "current_time"
       ],
       "tool_ok": true,
-      "t2_pure_ok": true,
-      "t2_pure_desc": "模型自主调用=（无），无越界工具",
-      "t3_converge_ok": true,
-      "t3_converge_desc": "工具链步数=1 ≤ 上限3",
       "fact_ok": true,
       "fact_criterion": "当前小时=7（12小时制=7）· 数字匹配=True 中文匹配=False",
-      "seconds": 6.0,
+      "seconds": 5.6,
       "error": null,
-      "answer": "现在是 2026-10-29 07:17:53。",
+      "answer": "现在是 2026-10-29 07:00:38。",
       "trace": [
         {
           "step": 0,
@@ -345,7 +325,7 @@
             "current_time",
             ""
           ],
-          "observation": "2026-10-29 07:17:53",
+          "observation": "2026-10-29 07:00:38",
           "reply_excerpt": "",
           "reply_chars": 0
         },
@@ -357,7 +337,7 @@
             ""
           ],
           "observation": null,
-          "reply_excerpt": "Thought: 我需要调用 current_time 工具来获取当前日期和时间。\nAction: current_time[]\nFinal Answer: 现在是 2026-10-29 07:17:53。",
+          "reply_excerpt": "Thought: 我需要调用 current_time 工具来获取当前日期和时间。\nAction: current_time[]\nFinal Answer: 现在是 2026-10-29 07:00:38。",
           "reply_chars": 103
         }
       ],
@@ -367,7 +347,7 @@
   "integrity": {
     "algorithm": "SHA-256",
     "covered": "本文件除 integrity 字段外的全部内容（规范化 JSON，键名排序，无空格分隔）",
-    "sha256": "f820dd81701e671fcdc958084f27638880c27129a06b2369d6b05bf5fe9ca5e0",
+    "sha256": "4690c66a6ed11c2c09a7b731c93e5ea7e509b715c82cba8ac620e0f5d9f83601",
     "verify_command": "python verify_acceptance.py <本文件.json>"
   }
 }
