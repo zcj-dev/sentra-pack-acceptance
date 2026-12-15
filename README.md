@@ -1,5 +1,7 @@
 # 端侧 AI 私有化交付包 · 验收凭证 v1.2
 
+[![CI](https://github.com/zcj-dev/sentra-pack-acceptance/actions/workflows/ci.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-acceptance/actions/workflows/ci.yml)
+[![Secret Scan](https://github.com/zcj-dev/sentra-pack-acceptance/actions/workflows/secret-scan.yml/badge.svg)](https://github.com/zcj-dev/sentra-pack-acceptance/actions/workflows/secret-scan.yml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 
@@ -291,3 +293,14 @@ $env:LLM_MODEL    = "qwen2.5:1.5b"
 验收单渲染层会自动脱敏本机绝对路径（`C:\Users\demo\...` → `...文件名`），
 避免交付方本机目录结构泄露给客户单位。证据 JSON 本身保留完整路径（用于内部审计与验伪），
 **对外只发 Markdown 验收单**。
+
+---
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -p "test_*.py" -v
+```
+
+Offline, stdlib only. Covers canonical hashing (order-independent, ignores the integrity block) and
+the CLI exit codes: intact evidence → `PASS` (0), tampered evidence → `FAIL` (1).
